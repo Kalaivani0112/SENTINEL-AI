@@ -73,6 +73,10 @@ export default function App() {
   const [data, setData] = useState(fallback)
   const [apiState, setApiState] = useState('Connecting')
   const [loading, setLoading] = useState(false)
+  const [alertSearch, setAlertSearch] = useState('')
+  const [severityFilter, setSeverityFilter] = useState('All')
+  const [statusFilter, setStatusFilter] = useState('All')
+  const [selectedAlert, setSelectedAlert] = useState(null)
 
   const [analysis, setAnalysis] = useState(null)
   const [error, setError] = useState('')
@@ -154,14 +158,94 @@ export default function App() {
   }
 
   function renderAlerts() {
+    const filteredAlerts = data.alerts.filter(alert => {
+      const query = alertSearch.trim().toLowerCase()
+      const matchesSearch = !query ||
+        [alert.id, alert.title, alert.source, alert.severity, alert.status]
+          .some(value => String(value).toLowerCase().includes(query))
+      const matchesSeverity = severityFilter === 'All' || alert.severity === severityFilter
+      const matchesStatus = statusFilter === 'All' || alert.status === statusFilter
+      return matchesSearch && matchesSeverity && matchesStatus
+    })
+
+    function updateAlertStatus(alertId, nextStatus) {
+      setData(current => ({
+        ...current,
+        alerts: current.alerts.map(alert =>
+          alert.id === alertId ? { ...alert, status: nextStatus } : alert
+        )
+      }))
+      setSelectedAlert(current =>
+        current?.id === alertId ? { ...current, status: nextStatus } : current
+      )
+    }
+
     return (
       <section className="panel alerts-panel">
         <div className="panel-heading">
           <div>
-            <h2>Recent security alerts</h2>
-            <p>Latest events requiring visibility</p>
+            <h2>Security alert management</h2>
+            <p>Search, filter and review illustrative security events.</p>
           </div>
-          <span className="api-pill">{data.alerts.length} SAMPLE EVENTS</span>
+          <span className="api-pill">{filteredAlerts.length} OF {data.alerts.length} EVENTS</span>
+        </div>
+
+        <div
+          className="alert-controls"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 12, margin: '18px 0', alignItems: 'center' }}
+        >
+          <label style={{ flex: '1 1 220px' }}>
+            <span style={{ display: 'block', marginBottom: 6 }}>Search alerts</span>
+            <input
+              type="search"
+              value={alertSearch}
+              onChange={event => setAlertSearch(event.target.value)}
+              placeholder="Search ID, detection or source IP..."
+              aria-label="Search alerts"
+              style={{ width: '100%', boxSizing: 'border-box' }}
+            />
+          </label>
+          <label style={{ flex: '0 1 170px' }}>
+            <span style={{ display: 'block', marginBottom: 6 }}>Severity</span>
+            <select
+              value={severityFilter}
+              onChange={event => setSeverityFilter(event.target.value)}
+              aria-label="Filter by severity"
+              style={{ width: '100%' }}
+            >
+              <option>All</option>
+              <option>Critical</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </label>
+          <label style={{ flex: '0 1 170px' }}>
+            <span style={{ display: 'block', marginBottom: 6 }}>Status</span>
+            <select
+              value={statusFilter}
+              onChange={event => setStatusFilter(event.target.value)}
+              aria-label="Filter by status"
+              style={{ width: '100%' }}
+            >
+              <option>All</option>
+              <option>Open</option>
+              <option>Investigating</option>
+              <option>Review</option>
+              <option>Resolved</option>
+            </select>
+          </label>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => {
+              setAlertSearch('')
+              setSeverityFilter('All')
+              setStatusFilter('All')
+            }}
+          >
+            Clear filters
+          </button>
         </div>
 
         <div className="table-wrap">
@@ -174,33 +258,115 @@ export default function App() {
                 <th>SEVERITY</th>
                 <th>STATUS</th>
                 <th>TIME</th>
+                <th>ACTION</th>
               </tr>
             </thead>
             <tbody>
-              {data.alerts.map(a => (
-                <tr key={a.id}>
-                  <td className="event-id">{a.id}</td>
-                  <td className="event-title">{a.title}</td>
-                  <td className="source-ip">{a.source}</td>
+              {filteredAlerts.length > 0 ? filteredAlerts.map(alert => (
+                <tr key={alert.id}>
+                  <td className="event-id">{alert.id}</td>
+                  <td className="event-title">{alert.title}</td>
+                  <td className="source-ip">{alert.source}</td>
                   <td>
-                    <span className={`severity ${a.severity.toLowerCase()}`}>
-                      {a.severity}
+                    <span className={`severity ${alert.severity.toLowerCase()}`}>
+                      {alert.severity}
                     </span>
                   </td>
-                  <td><span className="status-text">{a.status}</span></td>
+                  <td><span className="status-text">{alert.status}</span></td>
                   <td className="time-cell">
-                    <Clock3 size={13} /> {a.time}
+                    <Clock3 size={13} /> {alert.time}
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => setSelectedAlert(alert)}
+                      style={{ padding: '7px 10px', whiteSpace: 'nowrap' }}
+                    >
+                      View details
+                    </button>
                   </td>
                 </tr>
-              ))}
+              )) : (
+                <tr>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: 28 }}>
+                    No alerts match these filters. Try clearing the filters.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
 
         <div className="panel-footer">
-          <span>Showing {data.alerts.length} sample alerts</span>
-          <span>Simulated dashboard data</span>
+          <span>Showing {filteredAlerts.length} of {data.alerts.length} sample alerts</span>
+          <span>Changes are local to this demo session</span>
         </div>
+
+        {selectedAlert && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="alert-detail-title"
+            onClick={event => {
+              if (event.target === event.currentTarget) setSelectedAlert(null)
+            }}
+            style={{
+              position: 'fixed', inset: 0, zIndex: 1000,
+              background: 'rgba(3, 8, 20, 0.72)', display: 'grid',
+              placeItems: 'center', padding: 18
+            }}
+          >
+            <div
+              className="panel"
+              style={{ width: 'min(520px, 100%)', padding: 24, boxSizing: 'border-box' }}
+            >
+              <div className="panel-heading">
+                <div>
+                  <p style={{ marginBottom: 6 }}>ALERT DETAILS · {selectedAlert.id}</p>
+                  <h2 id="alert-detail-title">{selectedAlert.title}</h2>
+                </div>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setSelectedAlert(null)}
+                  aria-label="Close alert details"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="posture-foot"><span>Source IP</span><b>{selectedAlert.source}</b></div>
+              <div className="posture-foot"><span>Severity</span><b>{selectedAlert.severity}</b></div>
+              <div className="posture-foot"><span>Status</span><b>{selectedAlert.status}</b></div>
+              <div className="posture-foot"><span>Detected</span><b>{selectedAlert.time}</b></div>
+              <p style={{ marginTop: 18, opacity: 0.8, lineHeight: 1.6 }}>
+                This is a simulated security event for the SENTINEL AI demonstration.
+                Review the indicator using your authorized security workflow; it is not
+                proof of a confirmed attack.
+              </p>
+              <div className="welcome-actions" style={{ marginTop: 18, flexWrap: 'wrap' }}>
+                {selectedAlert.status !== 'Resolved' && (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => updateAlertStatus(selectedAlert.id, 'Resolved')}
+                  >
+                    <CheckCircle size={15} /> Mark as resolved
+                  </button>
+                )}
+                {selectedAlert.status === 'Open' && (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => updateAlertStatus(selectedAlert.id, 'Investigating')}
+                  >
+                    Start investigation
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
     )
   }
@@ -596,7 +762,7 @@ export default function App() {
           {activePage === 'Help Center' && renderHelp()}
 
           <footer>
-            © 2026 SENTINEL AI
+            Â© 2026 SENTINEL AI
             <span>DETECT. DEFEND. SECURE.</span>
             <span className="footer-live">
               <i /> {apiState}
