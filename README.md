@@ -1,292 +1,232 @@
-# \# 🛡️ SENTINEL AI
+# 🛡️ SENTINEL AI
+### AI-Powered Cybersecurity Anomaly Detection System
+
+**Detect. Defend. Secure.**
+
+SENTINEL AI is a cybersecurity anomaly detection demo platform designed to identify suspicious network activity, analyze potential threats, and manage security alerts through an interactive dashboard.
+
+The project combines a React-based frontend with a FastAPI backend and SQLite database to demonstrate a modern security monitoring workflow.
+
+---
+
+## 🚀 Features
+
+### 1. Security Dashboard
+- Events analyzed overview
+- Threat detection statistics
+- Active security alerts
+- Protected assets monitoring
+- Network activity visualization
+
+### 2. Threat Analysis
+- Analyze network traffic inputs
+- Identify suspicious activity using rule-based detection
+- Generate risk scores
+- Display threat severity and detection reasons
+
+### 3. Alert Management
+- View security alerts
+- Search and filter alerts
+- Filter by severity and status
+- View alert details
+- Update alert status
+- Add investigation notes
+- Store alert information in SQLite
+
+### 4. Network Activity
+- Network traffic visualization
+- Activity monitoring demo
+
+### 5. Settings
+- Dark and light themes
+- Dashboard preferences
+
+### 6. Help Center
+- Project guidance and information
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript |
+| Styling | CSS |
+| Build Tool | Vite |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| API | REST API |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
+
+---
 
-# \### Intelligent Cybersecurity Threat Detection Dashboard
+## 🏗️ Project Architecture
 
-# 
+```text
+SENTINEL-AI/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── routes.py
+│   │   ├── schemas.py
+│   │   ├── model.py
+│   │   ├── data.py
+│   │   └── alert_store.py
+│   │
+│   ├── data/
+│   │   └── sentinel_alerts.db
+│   │
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── index.html
+│
+└── README.md
+```
 
-# \*\*Detect. Defend. Secure.\*\*
+---
 
-# 
+## ⚙️ Installation and Setup
 
-# SENTINEL AI is a cybersecurity anomaly-detection demo platform designed to analyze network-flow features, identify suspicious activity indicators, and visualize potential security risks through an interactive dashboard.
+### Prerequisites
+- Python 3.10+
+- Node.js
+- npm
 
-# 
+### 1. Clone Repository
 
-# \## ✨ Features
+```bash
+git clone https://github.com/Kalaivani0112/SENTINEL-AI.git
+cd SENTINEL-AI
+```
 
-# 
+### 2. Backend Setup
 
-# \- Interactive cybersecurity dashboard
+```bash
+cd backend
+python -m venv .venv
+```
 
-# \- Dark and light theme support
+Activate the virtual environment.
 
-# \- Network-flow analysis
+Windows PowerShell:
 
-# \- Rule-based anomaly detection
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-# \- Risk scoring from 0–100
+Install dependencies:
 
-# \- Threat severity classification
+```bash
+pip install -r requirements.txt
+```
 
-# \- Detection reasons and analysis results
+Start backend:
 
-# \- REST API integration
+```bash
+uvicorn app.main:app --reload
+```
 
-# \- Responsive user interface
+Backend API:
 
-# 
+```text
+http://127.0.0.1:8000
+```
 
-# \## 🧰 Tech Stack
+API Documentation:
 
-# 
+```text
+http://127.0.0.1:8000/docs
+```
 
-# \*\*Frontend\*\*
+### 3. Frontend Setup
 
-# \- React.js
+Open another terminal:
 
-# \- Vite
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-# \- JavaScript
+Frontend:
 
-# \- CSS
+```text
+http://localhost:5173
+```
 
-# \- Recharts
+---
 
-# \- Framer Motion
+## 🔌 API Endpoints
 
-# \- Lucide React
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Backend health check |
+| GET | `/api/dashboard` | Dashboard information |
+| POST | `/api/analyze` | Analyze network flow |
+| GET | `/api/alerts` | Retrieve alerts |
+| GET | `/api/alerts/{alert_id}` | Retrieve alert details |
+| PATCH | `/api/alerts/{alert_id}` | Update alert status or notes |
 
-# 
+---
 
-# \*\*Backend\*\*
+## 🗄️ Database
 
-# \- Python
+SENTINEL AI uses SQLite for persistent alert storage.
 
-# \- FastAPI
+Database capabilities:
+- Store security alerts
+- Maintain alert statuses
+- Save investigation notes
+- Track status history
+- Retrieve previously stored alerts
 
-# \- Pydantic
+---
 
-# \- Uvicorn
+## 🌐 Live Demo
 
-# 
+**Frontend:**  
+https://sentinel-ai-three-roan.vercel.app
 
-# \## 🧠 Detection Engine
+**Backend:**  
+https://sentinel-ai-backend-y1gt.onrender.com
 
-# 
+**API Documentation:**  
+https://sentinel-ai-backend-y1gt.onrender.com/docs
 
-# The current demo uses a Python-based rule engine to evaluate:
+---
 
-# 
+## 🔐 Important Note
 
-# \- Failed login attempts
+This project is an educational cybersecurity demonstration.
 
-# \- Connection rate
+The dashboard uses simulated data, and the anomaly detection engine uses rule-based logic. It does not currently perform live packet capture or provide production-grade intrusion detection.
 
-# \- Number of destination hosts
+---
 
-# \- Data-transfer volume
+## 🎯 Project Objective
 
-# \- Packet volume
+To demonstrate how cybersecurity monitoring platforms can visualize network activity, identify suspicious patterns, calculate risk indicators, and manage security alerts using modern web technologies.
 
-# \- Connection duration
+---
 
-# \- Network protocol
+## 👩‍💻 Developer
 
-# 
+**Kalaivani C**
 
-# The engine generates a risk score, severity level, and explanations based on configured rules.
+B.E. Computer Science and Engineering
 
-# 
+GitHub: https://github.com/Kalaivani0112
 
-# \## 📂 Project Structure
+LinkedIn: https://www.linkedin.com/in/kalaivani-c-8b8920288/
 
-# 
+---
 
-# ```text
-
-# SENTINEL-AI/
-
-# ├── backend/
-
-# │   └── app/
-
-# │       ├── main.py
-
-# │       └── model.py
-
-# ├── frontend/
-
-# │   ├── src/
-
-# │   │   ├── components/
-
-# │   │   ├── App.jsx
-
-# │   │   ├── main.jsx
-
-# │   │   └── styles.css
-
-# │   └── package.json
-
-# ├── .gitignore
-
-# └── README.md
-
-# ```
-
-# 
-
-# \## ⚙️ Installation and Setup
-
-# 
-
-# \### 1. Clone the repository
-
-# 
-
-# ```bash
-
-# git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-# cd SENTINEL-AI
-
-# ```
-
-# 
-
-# \### 2. Start the backend
-
-# 
-
-# ```bash
-
-# cd backend
-
-# python -m venv .venv
-
-# ```
-
-# 
-
-# Install dependencies:
-
-# 
-
-# ```bash
-
-# .venv\\Scripts\\python.exe -m pip install -r requirements.txt
-
-# ```
-
-# 
-
-# Start the API:
-
-# 
-
-# ```bash
-
-# .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000
-
-# ```
-
-# 
-
-# Backend documentation:
-
-# 
-
-# http://127.0.0.1:8000/docs
-
-# 
-
-# \### 3. Start the frontend
-
-# 
-
-# Open another terminal:
-
-# 
-
-# ```bash
-
-# cd frontend
-
-# npm install
-
-# npm run dev
-
-# ```
-
-# 
-
-# Open:
-
-# 
-
-# http://localhost:5173
-
-# 
-
-# \## 🔌 API Endpoints
-
-# 
-
-# | Method | Endpoint | Description |
-
-# |---|---|---|
-
-# | GET | `/api/health` | Backend health check |
-
-# | GET | `/api/dashboard` | Dashboard information |
-
-# | POST | `/api/analyze` | Analyze network-flow data |
-
-# 
-
-# \## 🧪 Example Detection Result
-
-# 
-
-# \- Status: Anomaly
-
-# \- Severity: Critical
-
-# \- Risk Score: 100/100
-
-# 
-
-# The score is a rule-based demo indicator, not a probability or proof of an attack.
-
-# 
-
-# \## 🔐 Disclaimer
-
-# 
-
-# SENTINEL AI is an educational cybersecurity demonstration project. It currently uses synthetic/demo data and rule-based detection. It does not perform real-time packet capture or establish that an actual cyberattack has occurred.
-
-# 
-
-# Use only authorized network data and environments.
-
-# 
-
-# \## 👩‍💻 Developer
-
-# 
-
-# \*\*Kalaivani C\*\*  
-
-# B.E. Computer Science and Engineering  
-
-# Aspiring AI Engineer | Full-Stack Developer
-
-# 
-
-# \---
-
-# 
-
-# ⭐ If you find this project interesting, consider starring the repository!
-
+**SENTINEL AI – Detect. Defend. Secure.**
